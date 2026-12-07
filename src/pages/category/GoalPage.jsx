@@ -6,11 +6,15 @@ import useBlockInspect from '../../hooks/useBlockInspect';
 import { apiPost } from '../../utils/apiClient';
 import { isDemoUser } from '../../utils/user';
 import { createPostReport } from '../../functions/newYearReport';
-import { EMAIL_RE, OTHERS_ECARD, findCategory, plansUrl } from '../../data/newYear';
+import { EMAIL_RE, FREQUENCIES, OTHERS_ECARD, findCategory, plansUrl } from '../../data/newYear';
 import '../../components/ui/ui.css';
 import './GoalPage.css';
 
 const stripLeadingSpaces = (value) => value.replace(/^\s+/, '');
+
+/** Local date as YYYY-MM-DD, the format of <input type="date">. */
+const toDateInput = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export default function GoalPage() {
   const navigate = useNavigate();
@@ -27,6 +31,7 @@ export default function GoalPage() {
     email: '',
     message: '',
   }));
+  const [reminder, setReminder] = useState(() => ({ frequency: '', date: toDateInput(), time: '09:00' }));
   const [submitting, setSubmitting] = useState(false);
   const emailRef = useRef(null);
 
@@ -36,6 +41,11 @@ export default function GoalPage() {
   const setField = (field, transform = (v) => v) => (e) => {
     const value = transform(stripLeadingSpaces(e.target.value));
     setForm((f) => ({ ...f, [field]: value }));
+  };
+
+  const setReminderField = (field) => (e) => {
+    const { value } = e.target;
+    setReminder((r) => ({ ...r, [field]: value }));
   };
 
   const onSubmit = async (e) => {
@@ -71,6 +81,9 @@ export default function GoalPage() {
         userId: user.userId,
         userName: `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.name,
         role: user.role || user.source || '',
+        reminder: reminder.frequency
+          ? { ...reminder, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }
+          : null,
       });
 
       if (demo) {
@@ -86,6 +99,24 @@ export default function GoalPage() {
         }
       } catch (err) {
         console.error('report failed', err);
+      }
+
+      if (reminder.frequency) {
+        await Swal.fire(
+          created.reminderSent
+            ? {
+                title: 'Goal saved!',
+                text: `A calendar invite is on its way to ${values.email}. Accept it to get your reminders.`,
+                icon: 'success',
+              }
+            : {
+                title: 'Goal saved',
+                text: created.reminderLimited
+                  ? 'The daily limit for reminder invites has been reached. Please try again tomorrow.'
+                  : 'We could not send your reminder invite.',
+                icon: 'warning',
+              }
+        );
       }
 
       navigate('/community');
@@ -130,6 +161,29 @@ export default function GoalPage() {
           <textarea id="message" name="message" rows={4} maxLength={200} placeholder="I want to..."
             value={form.message} onChange={setField('message')} required />
           <div className="ny-goal-count">{form.message.length} / 200</div>
+
+          <label htmlFor="frequency">Remind Me</label>
+          <select id="frequency" value={reminder.frequency} onChange={setReminderField('frequency')}>
+            <option value="">No reminder</option>
+            {FREQUENCIES.map((f) => (
+              <option key={f.value} value={f.value}>{f.label}</option>
+            ))}
+          </select>
+
+          {reminder.frequency ? (
+            <div className="ny-goal-reminder">
+              <div>
+                <label htmlFor="reminder-date">Starting</label>
+                <input id="reminder-date" type="date" min={toDateInput()} value={reminder.date}
+                  onChange={setReminderField('date')} required />
+              </div>
+              <div>
+                <label htmlFor="reminder-time">Time</label>
+                <input id="reminder-time" type="time" value={reminder.time}
+                  onChange={setReminderField('time')} required />
+              </div>
+            </div>
+          ) : null}
 
           <button type="submit" className="ng-btn" disabled={submitting}>
             {submitting ? 'Submitting...' : 'Continue'} <span aria-hidden="true">&rarr;</span>

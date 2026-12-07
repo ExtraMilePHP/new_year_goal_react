@@ -13,6 +13,12 @@ export const CATEGORIES = [
 export const findCategory = (value) => CATEGORIES.find((c) => c.value === value);
 
 export const OTHERS_ECARD = 'frdm6.png';
+
+export const FREQUENCIES = [
+  { value: 'daily', label: 'Daily' },
+  { value: 'weekly', label: 'Weekly' },
+  { value: 'monthly', label: 'Monthly' },
+];
 export const REPORT_ROUND = 'New Year Goals';
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 

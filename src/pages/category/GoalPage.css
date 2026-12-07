@@ -54,6 +54,7 @@
 }
 
 .ny-goal-form input,
+.ny-goal-form select,
 .ny-goal-form textarea {
   width: 100%;
   padding: 10px 14px;
@@ -77,6 +78,19 @@
 
 .ny-goal-form .ng-btn {
   width: 100%;
+  margin-top: 14px;
+}
+
+.ny-goal-reminder {
+  display: flex;
+  gap: 12px;
+}
+
+.ny-goal-reminder > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 600px) {
