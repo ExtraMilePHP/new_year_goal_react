@@ -7,7 +7,8 @@ export const FROM_MOBILE_APP_STORAGE_KEY = 'hf_fromMobileApp';
 
 function inAppBackTarget(pathname) {
   const p = pathname.replace(/\/+$/, '') || '/';
-  if (p === '/game') return '/welcome';
+  if (p === '/category') return '/welcome';
+  if (p === '/goal' || p === '/community') return '/category';
   return null;
 }
 

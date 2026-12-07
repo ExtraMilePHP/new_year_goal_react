@@ -9,7 +9,9 @@ import AppShell from './components/AppShell/AppShell';
 import RequireAuth from './components/RequireAuth';
 import LoginPage from './pages/login/LoginPage';
 import WelcomePage from './pages/welcome/WelcomePage';
-import GamePage from './pages/game/GamePage';
+import CategoryPage from './pages/category/CategoryPage';
+import GoalPage from './pages/category/GoalPage';
+import CommunityPage from './pages/community/CommunityPage';
 
 function App() {
   return (
@@ -26,7 +28,10 @@ function App() {
           }
         >
           <Route path="/welcome" element={<WelcomePage />} />
-          <Route path="/game" element={<GamePage />} />
+          <Route path="/category" element={<CategoryPage />} />
+          <Route path="/goal" element={<GoalPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/game" element={<Navigate to="/category" replace />} />
           <Route path="/hub" element={<Navigate to="/welcome" replace />} />
         </Route>
 

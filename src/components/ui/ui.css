@@ -1,0 +1,69 @@
+.ng-page {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 90px 16px 40px;
+  color: #0b1b45;
+  font-family: 'FiraSans-Medium', 'Fira Sans', sans-serif;
+  background: #e9f3ff var(--bg-page) center bottom / cover no-repeat;
+}
+
+/* The shell's main area scrolls, so the background sits on it to stay still. */
+.ddd-user-main:has(.ng-page) {
+  background: #e9f3ff var(--bg-page) center bottom / cover no-repeat;
+}
+
+.ddd-user-main .ng-page {
+  background: transparent;
+}
+
+.ng-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.ng-subtitle {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 2vw, 18px);
+  text-align: center;
+}
+
+.ng-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 260px;
+  min-height: 56px;
+  padding: 10px 36px;
+  border: 0;
+  background: var(--bg-btn) center / 100% 100% no-repeat;
+  /* btn_bg.png has wide transparent margins; scale it so the pill fills the button. */
+  background-size: 118% 210%;
+  color: #0b1b45;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ng-btn:hover,
+.ng-btn:focus,
+.ng-btn:visited {
+  color: #0b1b45;
+  text-decoration: none;
+}
+
+.ng-btn:hover {
+  filter: brightness(1.04);
+}
+
+.ng-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

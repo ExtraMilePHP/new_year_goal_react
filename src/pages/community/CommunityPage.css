@@ -1,0 +1,232 @@
+.ny-posts {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.ny-post {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(11, 27, 69, 0.12);
+}
+
+.ny-post-art {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#eaf5ff, var(--card));
+}
+
+.ny-post-icon {
+  font-size: 64px;
+}
+
+.ny-post-delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #e53935;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ny-post-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+
+.ny-post-body h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.ny-post-body p {
+  flex: 1;
+  font-size: 14px;
+}
+
+.ny-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ny-post-like {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #0b1b45;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* The PHP thumbs-up icon is white, so it is used as a mask and tinted here. */
+.ny-post-thumb {
+  width: 20px;
+  height: 17px;
+  background-color: #9aa3b8;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.ny-post-like.liked .ny-post-thumb {
+  background-color: #1c6fe0;
+}
+
+.ny-post-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.ny-post-avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #0b1b45;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.ny-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ny-page,
+.ny-page:hover,
+.ny-page:focus {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  color: #0b1b45;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.ny-page.active {
+  background: #fdd231;
+}
+
+.ny-page-arrow {
+  border: 2px solid #0b1b45;
+  font-size: 24px;
+}
+
+.ny-page-arrow.disabled {
+  opacity: 0.35;
+}
+
+.ny-community > .ng-btn {
+  flex-shrink: 0;
+  margin-top: 22px;
+}
+
+/* em-popup */
+.ny-community .em-popup {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ny-community .em-modal {
+  width: 400px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.ny-community .em-popup-button {
+  margin-top: 5px;
+  font-size: 20px;
+  font-weight: bolder;
+  padding: 5px 15px;
+  width: max-content;
+  transform: rotate(-3deg);
+}
+
+.ny-community .em-icon-container {
+  width: 100%;
+}
+
+.ny-community .em-icon-container img {
+  width: 335px;
+  transform: rotate(-3deg);
+  position: relative;
+  top: -20px;
+  transition: 1s all;
+}
+
+.ny-community .em-content {
+  font-size: 25px;
+  width: 350px;
+  padding: 5px;
+  line-height: 30px;
+  color: #5679ff;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: white;
+  transform: rotate(3deg);
+  transition: 1s all;
+}
+
+@media (min-width: 100px) and (max-width: 500px) {
+  .ny-community .em-content {
+    font-size: 21px;
+    width: 75%;
+    padding: 4px;
+    line-height: 25px;
+  }
+
+  .ny-community .em-icon-container img {
+    width: 41%;
+  }
+}

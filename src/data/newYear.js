@@ -1,14 +1,16 @@
 export const NY = '/newyear';
 
-/** Badge options of the PHP <select id="ecard">. */
-export const ECARDS = [
-  { value: 'frdm1.png', label: 'FITNESS GOALS' },
-  { value: 'frdm2.png', label: 'INVESTMENT GOALS' },
-  { value: 'frdm3.png', label: 'FOLLOW MY PASSION ' },
-  { value: 'frdm4.png', label: 'CALL IT QUITS' },
-  { value: 'frdm5.png', label: 'KEEP LEARNING' },
-  { value: 'frdm6.png', label: 'OTHERS' },
+/** Goal areas. `value` and the stored badge name are what the backend expects. */
+export const CATEGORIES = [
+  { value: 'frdm1.png', title: 'Fitness Goals', icon: '🏋️', color: '#f6a3b4', blurb: 'Build a healthier, stronger and more active you.' },
+  { value: 'frdm2.png', title: 'Investment Goals', icon: '💰', color: '#a5e29b', blurb: 'Grow your savings and secure your future.' },
+  { value: 'frdm3.png', title: 'Follow my Passion', icon: '📷', color: '#c3a6f0', blurb: 'Make time for what you truly love.' },
+  { value: 'frdm4.png', title: 'Call it Quits', icon: '⛓️‍💥', color: '#a6defa', blurb: 'Leave behind the habits that hold you back.' },
+  { value: 'frdm5.png', title: 'Keep Learning', icon: '📖', color: '#fbe08a', blurb: 'Pick up new skills and stay curious.' },
+  { value: 'frdm6.png', title: 'Others', icon: '🪧', color: '#8fe0d8', blurb: 'Set a goal that is all your own.' },
 ];
+
+export const findCategory = (value) => CATEGORIES.find((c) => c.value === value);
 
 export const OTHERS_ECARD = 'frdm6.png';
 export const REPORT_ROUND = 'New Year Goals';

@@ -15,6 +15,20 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>New Year Goal</title>
+    <!-- Artwork in public/assets; declared here because CRA cannot resolve these URLs from src CSS. -->
+    <style>
+      :root {
+        --bg-index: url('%PUBLIC_URL%/assets/index_desktop_bg.jpg');
+        --bg-page: url('%PUBLIC_URL%/assets/desktop_bg.jpg');
+        --bg-btn: url('%PUBLIC_URL%/assets/btn_bg.png');
+      }
+      @media (max-width: 600px) {
+        :root {
+          --bg-index: url('%PUBLIC_URL%/assets/index_mobile_bg.jpg');
+          --bg-page: url('%PUBLIC_URL%/assets/mobile_bg.jpg');
+        }
+      }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

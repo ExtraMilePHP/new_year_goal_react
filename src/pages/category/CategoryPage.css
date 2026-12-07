@@ -1,0 +1,93 @@
+.ny-cat-title {
+  max-width: 480px;
+}
+
+.ny-cat-grid {
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.ny-cat-card {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 56px 16px 18px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 8px 18px rgba(11, 27, 69, 0.12);
+  color: #0b1b45;
+  transition: transform 0.2s;
+}
+
+.ny-cat-card:hover,
+.ny-cat-card:focus {
+  color: #0b1b45;
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+
+.ny-cat-icon {
+  align-self: center;
+  margin-left: 38px;
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+.ny-cat-name {
+  max-width: 130px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+.ny-cat-arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ny-cat-community {
+  margin-top: 22px;
+  font-size: 16px;
+  color: #0b1b45;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .ny-cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .ny-cat-card {
+    min-height: 130px;
+    padding: 12px 44px 12px 12px;
+  }
+
+  .ny-cat-name {
+    font-size: 16px;
+  }
+
+  .ny-cat-icon {
+    margin-left: 32px;
+    font-size: 44px;
+  }
+
+  .ny-cat-arrow {
+    right: 10px;
+    bottom: 12px;
+  }
+}
