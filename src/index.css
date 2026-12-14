@@ -45,3 +45,49 @@ input {
 .swal2-actions {
   justify-content: center !important;
 }
+
+/* Themed popups (see src/utils/swal.js) */
+.swal2-popup.ny-swal-popup {
+  width: min(440px, 92vw);
+  padding: 30px 24px 26px;
+  border: 3px solid #ffffff;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #bfe3ff 0%, #e4f3ff 42%, #ffffff 100%) !important;
+  box-shadow: 0 18px 44px rgba(11, 27, 69, 0.35), inset 0 -6px 0 rgba(255, 179, 0, 0.35);
+  font-family: 'FiraSans-Medium', 'Fira Sans', sans-serif;
+  color: #0b1b45;
+}
+
+.swal2-title.ny-swal-title {
+  margin: 10px 0 6px;
+  padding: 0;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #0b1b45;
+}
+
+.swal2-html-container.ny-swal-text {
+  margin: 0 8px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #1d2f63;
+}
+
+.swal2-actions.ny-swal-actions {
+  margin-top: 24px;
+}
+
+/* Popup button: the theme's .ng-btn artwork, sized for a popup. */
+.ny-swal-btn.ng-btn {
+  min-width: 180px;
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 36px;
+  font-size: 19px;
+}
+
+.ny-swal-btn.ng-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.45);
+}

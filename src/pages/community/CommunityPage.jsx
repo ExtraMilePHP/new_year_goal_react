@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import Swal from 'sweetalert2';
+import Swal from '../../utils/swal';
 import useBlockInspect from '../../hooks/useBlockInspect';
 import { apiPost } from '../../utils/apiClient';
 import { isDemoUser, ucfirst, ucwords } from '../../utils/user';

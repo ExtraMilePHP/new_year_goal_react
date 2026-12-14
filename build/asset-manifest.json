@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/static/css/main.2f06f735.css",
-    "main.js": "/static/js/main.5a421d3e.js",
+    "main.css": "/static/css/main.03e96f5c.css",
+    "main.js": "/static/js/main.9cac0410.js",
     "static/js/453.96fb2892.chunk.js": "/static/js/453.96fb2892.chunk.js",
     "static/media/FiraSans-Medium.otf": "/static/media/FiraSans-Medium.44a11b34f8c84178c61f.otf",
     "index.html": "/index.html",
-    "main.2f06f735.css.map": "/static/css/main.2f06f735.css.map",
-    "main.5a421d3e.js.map": "/static/js/main.5a421d3e.js.map",
+    "main.03e96f5c.css.map": "/static/css/main.03e96f5c.css.map",
+    "main.9cac0410.js.map": "/static/js/main.9cac0410.js.map",
     "453.96fb2892.chunk.js.map": "/static/js/453.96fb2892.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2f06f735.css",
-    "static/js/main.5a421d3e.js"
+    "static/css/main.03e96f5c.css",
+    "static/js/main.9cac0410.js"
   ]
 }
