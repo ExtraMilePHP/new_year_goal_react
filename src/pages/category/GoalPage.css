@@ -268,3 +268,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Space between the date/time inputs and the Morning/Afternoon/Evening chips. */
+.ny-goal-page .ny-goal-reminder + .ny-chips {
+  margin-top: 10px;
+}
+
+/* "Change category" as a highlighted pill link. */
+.ny-goal-side a,
+.ny-goal-side a:visited {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #0b1b45;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ny-goal-side a:hover,
+.ny-goal-side a:focus {
+  background: #1c3a8a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 800px) {
+  .ny-goal-page .ny-goal-side {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ny-goal-side a,
+  .ny-goal-side a:visited {
+    align-self: center;
+  }
+}
