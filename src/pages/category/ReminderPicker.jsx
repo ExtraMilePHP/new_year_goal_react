@@ -1,5 +1,5 @@
 import { FREQUENCIES } from '../../data/newYear';
-import { DURATIONS, TIMES, WEEKDAYS, chosenDays, describeReminder, toDateInput } from '../../utils/reminder';
+import { DURATIONS, WEEKDAYS, chosenDays, describeReminder, toDateInput } from '../../utils/reminder';
 
 function Chip({ active, onClick, children }) {
   return (
@@ -61,13 +61,6 @@ export default function ReminderPicker({ value, onChange }) {
               <input id="reminder-time" type="time" value={time}
                 onChange={(e) => set({ time: e.target.value })} required />
             </div>
-          </div>
-          <div className="ny-chips">
-            {TIMES.map((t) => (
-              <Chip key={t.value} active={time === t.value} onClick={() => set({ time: t.value })}>
-                {t.label}
-              </Chip>
-            ))}
           </div>
 
           </div>
