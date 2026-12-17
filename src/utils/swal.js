@@ -13,6 +13,7 @@ const themed = SwalBase.mixin({
     htmlContainer: 'ny-swal-text',
     actions: 'ny-swal-actions',
     confirmButton: 'ng-btn ny-swal-btn',
+    cancelButton: 'ng-btn ny-swal-btn',
   },
 });
 

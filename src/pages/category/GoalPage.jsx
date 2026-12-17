@@ -6,15 +6,13 @@ import useBlockInspect from '../../hooks/useBlockInspect';
 import { apiPost } from '../../utils/apiClient';
 import { isDemoUser } from '../../utils/user';
 import { createPostReport } from '../../functions/newYearReport';
-import { EMAIL_RE, FREQUENCIES, OTHERS_ECARD, findCategory, plansUrl } from '../../data/newYear';
+import { EMAIL_RE, OTHERS_ECARD, badgeImage, findCategory, plansUrl } from '../../data/newYear';
+import { chosenDays, defaultReminder, describeReminder } from '../../utils/reminder';
+import ReminderPicker from './ReminderPicker';
 import '../../components/ui/ui.css';
 import './GoalPage.css';
 
 const stripLeadingSpaces = (value) => value.replace(/^\s+/, '');
-
-/** Local date as YYYY-MM-DD, the format of <input type="date">. */
-const toDateInput = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export default function GoalPage() {
   const navigate = useNavigate();
@@ -31,7 +29,7 @@ export default function GoalPage() {
     email: '',
     message: '',
   }));
-  const [reminder, setReminder] = useState(() => ({ frequency: '', date: toDateInput(), time: '09:00' }));
+  const [reminder, setReminder] = useState(defaultReminder);
   const [submitting, setSubmitting] = useState(false);
   const emailRef = useRef(null);
 
@@ -41,11 +39,6 @@ export default function GoalPage() {
   const setField = (field, transform = (v) => v) => (e) => {
     const value = transform(stripLeadingSpaces(e.target.value));
     setForm((f) => ({ ...f, [field]: value }));
-  };
-
-  const setReminderField = (field) => (e) => {
-    const { value } = e.target;
-    setReminder((r) => ({ ...r, [field]: value }));
   };
 
   const onSubmit = async (e) => {
@@ -74,7 +67,29 @@ export default function GoalPage() {
       return;
     }
 
+    // Submitting is locked while the confirmation is open, so it cannot be sent twice.
     setSubmitting(true);
+    const summary = describeReminder(reminder);
+    if (summary) {
+      const { isConfirmed } = await Swal.fire({
+        title: 'Confirm your reminder',
+        text: [
+          `You set a reminder: ${summary.repeat}.`,
+          `${summary.first} to ${summary.last} (${summary.count} in total).`,
+          summary.firstPassed ? 'The first time has already passed today.' : '',
+          `The invite will go to ${values.email}.`,
+        ].filter(Boolean).join('\n'),
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, save it',
+        cancelButtonText: 'Change it',
+      });
+      if (!isConfirmed) {
+        setSubmitting(false);
+        return;
+      }
+    }
+
     try {
       const created = await apiPost('/game/post', {
         ...values,
@@ -82,7 +97,11 @@ export default function GoalPage() {
         userName: `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.name,
         role: user.role || user.source || '',
         reminder: reminder.frequency
-          ? { ...reminder, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }
+          ? {
+              ...reminder,
+              days: reminder.frequency === 'weekly' ? chosenDays(reminder) : undefined,
+              timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            }
           : null,
       });
 
@@ -128,11 +147,10 @@ export default function GoalPage() {
   };
 
   return (
-    <div className="ng-page">
+    <div className="ng-page ny-goal-page">
       <div className="ny-goal-card">
         <aside className="ny-goal-side" style={{ '--card': category.color }}>
-          <span className="ny-goal-icon" aria-hidden="true">{category.icon}</span>
-          <h2>{category.title}</h2>
+          <img className="ny-goal-art" src={badgeImage(category.value)} alt={category.title} width="287" height="254" />
           <p>{category.blurb}</p>
           <Link to="/category">Change category</Link>
         </aside>
@@ -141,49 +159,34 @@ export default function GoalPage() {
           <h1>Set Your Goal</h1>
           <p>Be clear and specific about what you want to achieve.</p>
 
+          <div className="ny-goal-row">
+          <div>
           <label htmlFor="name">Your Name</label>
           <input id="name" name="name" placeholder="Enter Name" maxLength={30} value={form.name}
             onChange={setField('name')} required />
+          </div>
 
           {isOthers ? (
-            <>
+            <div>
               <label htmlFor="goalid">Goal</label>
               <input id="goalid" name="goal" maxLength={30} value={form.goal}
                 onChange={setField('goal', (v) => v.replace(/[0-9]/g, ''))} required />
-            </>
+            </div>
           ) : null}
 
+          <div>
           <label htmlFor="email">Your Email</label>
           <input id="email" name="email" type="email" placeholder="Your Email id" ref={emailRef}
             value={form.email} onChange={setField('email')} required />
+          </div>
+          </div>
 
           <label htmlFor="message">Your Message</label>
-          <textarea id="message" name="message" rows={4} maxLength={200} placeholder="I want to..."
+          <textarea id="message" name="message" rows={3} maxLength={200} placeholder="I want to..."
             value={form.message} onChange={setField('message')} required />
           <div className="ny-goal-count">{form.message.length} / 200</div>
 
-          <label htmlFor="frequency">Remind Me</label>
-          <select id="frequency" value={reminder.frequency} onChange={setReminderField('frequency')}>
-            <option value="">No reminder</option>
-            {FREQUENCIES.map((f) => (
-              <option key={f.value} value={f.value}>{f.label}</option>
-            ))}
-          </select>
-
-          {reminder.frequency ? (
-            <div className="ny-goal-reminder">
-              <div>
-                <label htmlFor="reminder-date">Starting</label>
-                <input id="reminder-date" type="date" min={toDateInput()} value={reminder.date}
-                  onChange={setReminderField('date')} required />
-              </div>
-              <div>
-                <label htmlFor="reminder-time">Time</label>
-                <input id="reminder-time" type="time" value={reminder.time}
-                  onChange={setReminderField('time')} required />
-              </div>
-            </div>
-          ) : null}
+          <ReminderPicker value={reminder} onChange={setReminder} />
 
           <button type="submit" className="ng-btn" disabled={submitting}>
             {submitting ? 'Submitting...' : 'Continue'} <span aria-hidden="true">&rarr;</span>

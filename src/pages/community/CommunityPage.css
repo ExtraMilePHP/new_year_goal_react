@@ -1,121 +1,220 @@
 .ny-posts {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1100px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .ny-posts {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
 }
 
 .ny-post {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 8px 18px rgba(11, 27, 69, 0.12);
-}
-
-.ny-post-art {
   position: relative;
-  height: 150px;
+  container-type: inline-size;
+  aspect-ratio: 1794 / 877;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(#eaf5ff, var(--card));
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: transform 0.2s;
 }
 
-.ny-post-icon {
-  font-size: 64px;
+/* Narrow cards: taller frame and a wider text area so the whole message fits. */
+@media (max-width: 700px) {
+  .ny-post {
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .ny-post-body {
+    margin-left: 48%;
+    width: 48%;
+    padding: 7cqw 0;
+    gap: 2cqw;
+  }
+
+  .ny-post-body h3 {
+    font-size: 17px;
+  }
+
+  .ny-post-body p {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .ny-post-footer {
+    padding: 5px 10px;
+    gap: 8px;
+  }
+
+  .ny-post-like,
+  .ny-post-author {
+    font-size: 12px;
+  }
+
+  .ny-post-delete {
+    top: 6%;
+    right: 4%;
+  }
+}
+
+.ny-post:hover {
+  transform: translateY(-4px);
 }
 
 .ny-post-delete {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 30px;
+  top: 8%;
+  right: 5%;
+  width: 7cqw;
+  height: 7cqw;
+  min-width: 22px;
+  min-height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 0;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: #e53935;
+  background: rgba(0, 0, 0, 0.35);
   color: #fff;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 
+.ny-post-delete:hover {
+  background: #e53935;
+}
+
+/* Right half of the artwork is blank; content sits there. */
 .ny-post-body {
-  flex: 1;
+  margin-left: 51%;
+  width: 43%;
   display: flex;
   flex-direction: column;
-  padding: 14px 16px;
+  justify-content: center;
+  padding: 5cqw 0;
+  gap: 1.5cqw;
+  min-height: 0;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  color: #0b1b45;
+}
+
+.ny-post.mine .ny-post-body h3 {
+  padding-right: 9cqw;
 }
 
 .ny-post-body h3 {
-  margin: 0 0 6px;
-  font-size: 17px;
-  font-weight: bold;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0;
+  font-size: clamp(14px, 6.2cqw, 24px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.1;
 }
 
 .ny-post-body p {
-  flex: 1;
-  font-size: 14px;
+  margin: 0;
+  color: #5d5a55;
+  font-size: clamp(11px, 3.6cqw, 14px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Full message is shown; it scrolls inside the box only if it still doesn't fit. */
+.ny-post-body p {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ny-post-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1c6fe0;
+  font-size: clamp(10px, 3.6cqw, 14px);
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .ny-post-footer {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 3cqw;
+  margin-top: 1cqw;
+  padding: 1.6cqw 3cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .ny-post-like {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 0;
+  gap: 1.5cqw;
+  padding: 0;
+  padding-right: 3cqw;
   border: 0;
+  border-right: 2px solid rgba(0, 0, 0, 0.15);
   background: transparent;
   color: #0b1b45;
-  font-size: 16px;
+  font-size: clamp(11px, 4.6cqw, 17px);
+  font-weight: bold;
   cursor: pointer;
 }
 
-/* The PHP thumbs-up icon is white, so it is used as a mask and tinted here. */
-.ny-post-thumb {
-  width: 20px;
-  height: 17px;
-  background-color: #9aa3b8;
-  -webkit-mask: center / contain no-repeat;
-  mask: center / contain no-repeat;
+.ny-post-heart {
+  font-size: clamp(14px, 6cqw, 22px);
+  line-height: 1;
 }
 
-.ny-post-like.liked .ny-post-thumb {
-  background-color: #1c6fe0;
+.ny-post-like.liked .ny-post-heart {
+  color: #e53965;
 }
 
 .ny-post-author {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 1.8cqw;
+  min-width: 0;
+  font-size: clamp(11px, 4.4cqw, 16px);
+  font-weight: bold;
+}
+
+.ny-post-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ny-post-avatar {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 7cqw;
+  height: 7cqw;
+  min-width: 20px;
+  min-height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #0b1b45;
   color: #fff;
+  font-size: clamp(10px, 3.6cqw, 14px);
   text-transform: uppercase;
 }
 

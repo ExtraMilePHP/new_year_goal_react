@@ -67,3 +67,18 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+.ny-swal-text {
+  white-space: pre-line;
+}
+
+.ny-swal-cancel {
+  margin: 0 8px;
+  padding: 10px 20px;
+  border: 0;
+  background: transparent;
+  color: #0b1b45;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}

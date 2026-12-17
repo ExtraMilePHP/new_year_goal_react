@@ -76,14 +76,16 @@ input {
 
 .swal2-actions.ny-swal-actions {
   margin-top: 24px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 /* Popup button: the theme's .ng-btn artwork, sized for a popup. */
 .ny-swal-btn.ng-btn {
-  min-width: 180px;
+  min-width: 160px;
   min-height: 52px;
   margin: 0;
-  padding: 10px 36px;
+  padding: 10px 28px;
   font-size: 19px;
 }
 

@@ -6,40 +6,34 @@ import useBlockInspect from '../../hooks/useBlockInspect';
 import { apiPost } from '../../utils/apiClient';
 import { isDemoUser, ucfirst, ucwords } from '../../utils/user';
 import { updatePostReportPoints } from '../../functions/newYearReport';
-import { NY, OTHERS_ECARD, findCategory } from '../../data/newYear';
+import { OTHERS_ECARD, findCategory, postBackground } from '../../data/newYear';
 import EmPopup from './EmPopup';
 import '../../components/ui/ui.css';
 import './CommunityPage.css';
 
-const THUMB_URL = `url(${NY}/img/like-on.png)`;
-const THUMB_STYLE = { WebkitMaskImage: THUMB_URL, maskImage: THUMB_URL };
-
 function PostCard({ post, onLike, onDelete }) {
   const category = findCategory(post.ecard) || findCategory(OTHERS_ECARD);
-  const title = post.ecard === OTHERS_ECARD ? ucfirst(post.goal) : category.title;
   const name = ucwords(post.name);
 
   return (
-    <article className="ny-post">
-      <div className="ny-post-art" style={{ '--card': category.color }}>
-        {post.mine ? (
-          <button type="button" className="ny-post-delete" aria-label="Delete" onClick={() => onDelete(post)}>
-            &times;
-          </button>
-        ) : null}
-        <span className="ny-post-icon" aria-hidden="true">{category.icon}</span>
-      </div>
+    <article className={`ny-post${post.mine ? ' mine' : ''}`} style={{ backgroundImage: `url(${postBackground(category)})` }}>
+      {post.mine ? (
+        <button type="button" className="ny-post-delete" aria-label="Delete" onClick={() => onDelete(post)}>
+          &times;
+        </button>
+      ) : null}
       <div className="ny-post-body">
-        <h3>{title}</h3>
-        <p>{ucfirst(post.message)}</p>
+        <h3>{post.ecard === OTHERS_ECARD ? ucfirst(post.goal) : category.title}</h3>
+        <p title={post.message}>{ucfirst(post.message)}</p>
         <div className="ny-post-footer">
           <button type="button" className={`ny-post-like${post.liked ? ' liked' : ''}`}
             aria-label="Like" aria-pressed={post.liked} onClick={() => onLike(post)}>
-            <span className="ny-post-thumb" style={THUMB_STYLE} aria-hidden="true" /> {post.likes}
+            <span className="ny-post-heart" aria-hidden="true">{post.liked ? '\u2665' : '\u2661'}</span>
+            <span>{post.likes}</span>
           </button>
           <div className="ny-post-author">
             <span className="ny-post-avatar" aria-hidden="true">{name.charAt(0)}</span>
-            {name}
+            <span className="ny-post-name">{name}</span>
           </div>
         </div>
       </div>
@@ -78,7 +72,7 @@ export default function CommunityPage() {
 
   const q = Math.max(0, parseInt(searchParams.get('q'), 10) || 0);
 
-  const [feed, setFeed] = useState({ loaded: false, posts: [], total: 0, limit: 8 });
+  const [feed, setFeed] = useState({ loaded: false, posts: [], total: 0, limit: 4 });
   const [popup, setPopup] = useState({ open: false, kind: 'like' });
   const requestRef = useRef(0);
   const likingRef = useRef(new Set());

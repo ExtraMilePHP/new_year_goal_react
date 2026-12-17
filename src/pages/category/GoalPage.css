@@ -19,15 +19,10 @@
   background: linear-gradient(#eaf5ff, var(--card));
 }
 
-.ny-goal-icon {
-  margin: auto;
-  font-size: 100px;
-}
-
-.ny-goal-side h2 {
-  margin: 0 0 8px;
-  font-size: 28px;
-  font-weight: bold;
+.ny-goal-art {
+  width: 100%;
+  height: auto;
+  margin: auto 0;
 }
 
 .ny-goal-side a {
@@ -93,6 +88,60 @@
   flex-direction: column;
 }
 
+.ny-reminder {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.ny-reminder legend,
+.ny-reminder-label {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.ny-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ny-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #b9c2d6;
+  border-radius: 18px;
+  background: #fff;
+  color: #0b1b45;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ny-chip.active {
+  border-color: #0b1b45;
+  background: #0b1b45;
+  color: #fff;
+}
+
+.ny-days .ny-chip {
+  flex: 1;
+  min-width: 46px;
+  padding: 6px 4px;
+}
+
+.ny-reminder-summary {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6d6;
+  font-size: 14px;
+}
+
 @media (max-width: 600px) {
   .ny-goal-card {
     flex-direction: column;
@@ -102,7 +151,120 @@
     width: 100%;
   }
 
-  .ny-goal-icon {
-    font-size: 64px;
+  .ny-goal-art {
+    width: 70%;
+    margin: 0 auto 12px;
+  }
+}
+
+/* Compact layout so the whole form fits the viewport without scrolling. */
+.ng-page.ny-goal-page {
+  justify-content: center;
+  padding: 64px 16px 12px;
+}
+
+.ny-goal-page .ny-goal-card {
+  max-width: 1000px;
+  gap: 16px;
+  padding: 12px;
+}
+
+.ny-goal-page .ny-goal-side {
+  width: 26%;
+  flex-shrink: 0;
+  padding: 14px;
+}
+
+.ny-goal-page .ny-goal-form h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.ny-goal-page .ny-goal-form > p {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.ny-goal-row,
+.ny-reminder-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+
+.ny-reminder-col {
+  min-width: 0;
+}
+
+.ny-goal-page .ny-goal-form label {
+  margin: 6px 0 3px;
+  font-size: 14px;
+}
+
+.ny-goal-page .ny-goal-form input,
+.ny-goal-page .ny-goal-form textarea {
+  padding: 7px 12px;
+  font-size: 15px;
+}
+
+.ny-goal-page .ny-goal-form textarea {
+  resize: none;
+}
+
+.ny-goal-page .ny-goal-count {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.ny-goal-page .ny-reminder {
+  margin: 0;
+}
+
+.ny-goal-page .ny-reminder legend,
+.ny-goal-page .ny-reminder-label {
+  margin: 4px 0 4px;
+  font-size: 14px;
+}
+
+.ny-goal-page .ny-chips {
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.ny-goal-page .ny-chip {
+  min-height: 30px;
+  padding: 3px 12px;
+  font-size: 13px;
+}
+
+.ny-goal-page .ny-reminder-summary {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.ny-goal-page .ny-goal-form .ng-btn {
+  width: auto;
+  align-self: center;
+  min-height: 46px;
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .ng-page.ny-goal-page {
+    justify-content: flex-start;
+  }
+
+  .ny-goal-page .ny-goal-side {
+    width: 100%;
+  }
+
+  .ny-goal-page .ny-goal-form textarea {
+    min-height: 7.5em;
+  }
+
+  .ny-goal-row,
+  .ny-reminder-cols {
+    grid-template-columns: 1fr;
   }
 }
